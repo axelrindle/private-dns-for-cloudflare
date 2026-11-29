@@ -64,11 +64,7 @@ jobs:
 
       - name: Install NSIS
         if: runner.os == 'Windows'
-        run: |
-          if ! command -v makensis >/dev/null 2>&1; then
-            choco install nsis -y --no-progress
-          fi
-          echo "C:\\Program Files (x86)\\NSIS" >> "$GITHUB_PATH"
+        uses: nsis-dev/setup-nsis@99783963764acafc24a5e3335ddfce26d03c20a2 # v1.2.1
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
