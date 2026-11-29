@@ -78,12 +78,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        id: artifacts
-        with:
-          merge-multiple: true
-          path: artifacts
-
       # Tags look like worker/v1.0.0, CHANGELOG.md headings like "## 1.0.0".
       - name: Resolve version
         id: version
@@ -105,8 +99,6 @@ jobs:
           body: |
             ## Changelog
             ${{ steps.extract-changelog.outputs.markdown }}
-          files: |
-            ${{ steps.artifacts.outputs.download-path }}/*
 
   deploy:
     name: Deploy to Cloudflare
