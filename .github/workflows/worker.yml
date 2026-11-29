@@ -138,9 +138,6 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Login to Cloudflare
-        run: bunx cf auth whoami
-
       - name: Create env files
         env:
           CLOUDFLARE_ENV: ${{ secrets.CLOUDFLARE_ENV }}
@@ -148,6 +145,9 @@ jobs:
         run: |
           printf '%s\n' "$CLOUDFLARE_ENV" > cloudflare.env
           printf '%s\n' "$WORKER_SECRETS" > .dev.vars.production
+
+      - name: Login to Cloudflare
+        run: bunx cf auth whoami
 
       - name: Apply D1 migrations
         run: bun --env-file=cloudflare.env run db:migrate:apply
