@@ -154,7 +154,7 @@ jobs:
 
       - name: Deploy worker
         run: |
-          bunx cf deploy \
+          bunx cf deploy --quiet --force \
             --secrets-file .dev.vars.production \
             --tag "${GITHUB_REF_NAME#worker/}" \
             --message "$GITHUB_REF_NAME ($GITHUB_SHA)"
