@@ -21,6 +21,10 @@ DDNS functionality allows for mass-updating DNS records in multiple zones.
 
 A desktop app which connects to the DoH worker allowing you to resolve domains locally.
 
+### [(3) MikroTik DDNS Scripts](./apps/mikrotik/)
+
+RouterOS scripts which send the router's public IPv6 address to the DDNS endpoint whenever the DHCPv6 client receives a new prefix.
+
 ## License
 
 [MIT](LICENSE)
