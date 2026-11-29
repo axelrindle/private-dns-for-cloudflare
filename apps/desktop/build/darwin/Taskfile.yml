@@ -120,6 +120,7 @@ tasks:
       - task: build
     cmds:
       - task: create:app:bundle
+      - task: create:dmg
 
   package:universal:
     summary: Packages darwin universal binary (arm64 + amd64)
